@@ -1,0 +1,13 @@
+nohup: ignoring input
+📦 使用设备: cuda
+📂 正在加载数据集...
+Traceback (most recent call last):
+  File "train/main_train.py", line 173, in <module>
+    train(cfg)
+  File "train/main_train.py", line 40, in train
+    ds_triplet  = TripletDS(cfg.patch_root, cfg.num_points, tfm_rgb, cfg.intra_obj_neg)
+  File "/home/chen/projects/master/datasets/triplet_dataset.py", line 19, in __init__
+    for obj in sorted(self.root.iterdir()):
+  File "/opt/anaconda3/envs/lightglue/lib/python3.8/pathlib.py", line 1122, in iterdir
+    for name in self._accessor.listdir(self):
+FileNotFoundError: [Errno 2] No such file or directory: 'dataset_blend'

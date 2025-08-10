@@ -1,0 +1,3 @@
+VGG-Affine Descriptor Evaluation
+========================================
+model_2d_steerer_continuous: No valid results

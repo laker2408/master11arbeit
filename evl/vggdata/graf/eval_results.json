@@ -1,0 +1,22 @@
+{
+  "img1_img2": {
+    "repeat": 68.0,
+    "match": 11.799999999999999
+  },
+  "img1_img3": {
+    "repeat": 55.800000000000004,
+    "match": 3.5999999999999996
+  },
+  "img1_img4": {
+    "repeat": 39.6,
+    "match": 0.8
+  },
+  "img1_img5": {
+    "repeat": 31.4,
+    "match": 0.2
+  },
+  "img1_img6": {
+    "repeat": 24.4,
+    "match": 0.0
+  }
+}

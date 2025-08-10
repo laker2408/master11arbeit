@@ -1,0 +1,10 @@
+nohup: ignoring input
+usage: main_train.py [-h] --patch_root PATCH_ROOT --hpatches_root
+                     HPATCHES_ROOT --newpatch_root NEWPATCH_ROOT --save SAVE
+                     [--desc_types DESC_TYPES] [--epochs EPOCHS]
+                     [--batch BATCH] [--lr LR] [--out OUT] [--margin MARGIN]
+                     [--gamma GAMMA] [--crop CROP] [--num_points NUM_POINTS]
+                     [--device {cpu,cuda}] [--seed SEED] [--intra_obj_neg]
+                     [--use_steerer] [--steerer_type {discrete,continuous}]
+                     [--max_steerer_power MAX_STEERER_POWER]
+main_train.py: error: argument --patch_root: expected one argument

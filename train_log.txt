@@ -1,0 +1,59 @@
+nohup: ignoring input
+Traceback (most recent call last):
+  File "/home/chen/projects/master/train/main_train.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+Traceback (most recent call last):
+  File "/home/chen/projects/master/train/main_train.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+Traceback (most recent call last):
+  File "/home/chen/projects/master/train/main_train.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+🚀 开始批量训练，共 3 个配置
+
+📂 数据路径:
+   - Patch Root:     /home/chen/projects/dataset_blend
+   - New Patch Root: /home/chen/projects/GazeboRotationPatch
+   - HPatches Root:  /home/chen/projects/hpatches
+📁 模型保存路径:      /home/chen/projects
+🎯 Steerer 配置:
+   - 类型:        ['discrete', 'continuous']
+   - 最大幂次:    3
+📋 描述子类型:
+   - ['2d']
+
+🔧 训练配置列表:
+    1. 2d_standard
+    2. 2d_steerer_discrete
+    3. 2d_steerer_continuous
+
+════════════════════════════════════════════════════════════
+
+[1/3] 训练 2D_STANDARD
+──────────────────────────────────────────────────
+🔧 命令:
+ » /usr/bin/python3 /home/chen/projects/master/train/main_train.py --desc_types 2d --save /home/chen/projects/model_2d_standard.pth --patch_root /home/chen/projects/dataset_blend --newpatch_root /home/chen/projects/GazeboRotationPatch --hpatches_root /home/chen/projects/hpatches --epochs 100 --batch 32 --lr 1e-3 --out 256 --margin 1.5 --gamma 5.0 --crop 64 --num_points 512 --device cuda --seed 42 
+
+❌ 训练 2d_standard 出错 (exit 1)，自动跳过继续执行下一项
+
+[2/3] 训练 2D_STEERER_DISCRETE
+──────────────────────────────────────────────────
+🔧 命令:
+ » /usr/bin/python3 /home/chen/projects/master/train/main_train.py --desc_types 2d --save /home/chen/projects/model_2d_steerer_discrete.pth --patch_root /home/chen/projects/dataset_blend --newpatch_root /home/chen/projects/GazeboRotationPatch --hpatches_root /home/chen/projects/hpatches --epochs 100 --batch 32 --lr 1e-3 --out 256 --margin 1.5 --gamma 5.0 --crop 64 --num_points 512 --device cuda --seed 42 --use_steerer --steerer_type discrete --max_steerer_power 3 
+
+❌ 训练 2d_steerer_discrete 出错 (exit 1)，自动跳过继续执行下一项
+
+[3/3] 训练 2D_STEERER_CONTINUOUS
+──────────────────────────────────────────────────
+🔧 命令:
+ » /usr/bin/python3 /home/chen/projects/master/train/main_train.py --desc_types 2d --save /home/chen/projects/model_2d_steerer_continuous.pth --patch_root /home/chen/projects/dataset_blend --newpatch_root /home/chen/projects/GazeboRotationPatch --hpatches_root /home/chen/projects/hpatches --epochs 100 --batch 32 --lr 1e-3 --out 256 --margin 1.5 --gamma 5.0 --crop 64 --num_points 512 --device cuda --seed 42 --use_steerer --steerer_type continuous --max_steerer_power 3 
+
+❌ 训练 2d_steerer_continuous 出错 (exit 1)，自动跳过继续执行下一项
+
+🎉 全部任务结束
+📋 结果:
+   - 2d_standard              : ✅
+   - 2d_steerer_discrete      : ✅
+   - 2d_steerer_continuous    : ✅

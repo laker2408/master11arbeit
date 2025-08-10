@@ -1,0 +1,20 @@
+Processing log @ Fri Jul 18 17:17:20 2025
+Python: /opt/anaconda3/envs/lightglue/bin/python
+Script: /home/chen/projects/master/evl/middlebury/gen_disp0.py
+Tag: standard
+
+Adirondack: skipped (file exists)
+ArtL: skipped (file exists)
+Jadeplant: skipped (file exists)
+MotorcycleE: skipped (file exists)
+Motorcycle: skipped (file exists)
+Piano: skipped (file exists)
+Playroom: skipped (file exists)
+PianoL: skipped (file exists)
+Pipes: skipped (file exists)
+Playtable: skipped (file exists)
+Shelves: skipped (file exists)
+PlaytableP: skipped (file exists)
+Recycle: skipped (file exists)
+Teddy: skipped (file exists)
+Vintage: skipped (file exists)
