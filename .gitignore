@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+# 大文件/临时输出（按需保留）
+*.pt
+*.pth
+checkpoints/
+logs/

@@ -32,70 +32,77 @@ class DiscreteSteerer(nn.Module):
         return F.normalize(desc, dim=-1) if normalize else desc
 
 
-# class ContinuousSteerer(nn.Module):
-#     def __init__(self, generator: torch.Tensor):
-#         super().__init__()
-#         A = generator - generator.T
-#         self.generator = nn.Parameter(A)
-
-#     def forward(self, x: torch.Tensor, theta: torch.Tensor):
-#         return F.linear(x, torch.matrix_exp(theta * self.generator))
-
-#     def steer_descriptions(self, desc, theta, normalize: bool = False):
-#         if theta is None:
-#             return desc
-#         desc = self.forward(desc, theta)
-#         return F.normalize(desc, dim=-1) if normalize else desc
-import torch
-import torch.nn as nn
-import torch.nn.functional as F
-
+# ===== 替换 steerer.py 里的 ContinuousSteerer 为以下版本 =====
 class ContinuousSteerer(nn.Module):
     """
     连续旋转 Steerer
     generator = A (反对称矩阵，形状 [D, D])，最终旋转矩阵 R = exp(theta * A)
     支持：
-      • theta 为标量          → 整个 batch 共用一个 R
-      • theta 为 [B] / [B,1] → 每样本独立 R  (批量 matrix_exp)
+      • theta 为标量 (python/torch/numpy) → 整个 batch 共用一个 R
+      • theta 为 [B] / [B,1]             → 每样本独立 R  (批量 matrix_exp)
     """
     def __init__(self, generator: torch.Tensor):
         super().__init__()
-        A = generator - generator.T                # 反对称化
-        self.generator = nn.Parameter(A)          # 可训练参数
+        A = generator - generator.T
+        self.generator = nn.Parameter(A)  # [D,D]
 
-    def _batch_matrix_exp(self, theta: torch.Tensor) -> torch.Tensor:
-        """
-        theta : [B] 或 [B,1]
-        return: [B, D, D]  (批量旋转矩阵)
-        """
-        B = theta.numel()
-        A = self.generator.unsqueeze(0).expand(B, -1, -1)      # [B,D,D]
-        R = torch.matrix_exp(theta.view(B, 1, 1) * A)          # [B,D,D]
-        return R
+    @staticmethod
+    def _to_theta_tensor(theta, device, dtype):
+        """把任何类型的 theta 安全转为 torch.Tensor（标量或 [B]/[B,1]），放到指定 device/dtype。"""
+        if theta is None:
+            return None
+        if torch.is_tensor(theta):
+            return theta.to(device=device, dtype=dtype)
+        # 支持 python 数字 / numpy 数组
+        try:
+            import numpy as np
+            if isinstance(theta, (int, float)) or (isinstance(theta, np.ndarray) and theta.ndim == 0):
+                return torch.tensor(theta, device=device, dtype=dtype)
+            if isinstance(theta, np.ndarray):
+                return torch.from_numpy(theta).to(device=device, dtype=dtype)
+        except Exception:
+            pass
+        # 其他可迭代类型
+        return torch.tensor(theta, device=device, dtype=dtype)
 
-    def forward(self, x: torch.Tensor, theta: torch.Tensor):
+    def _batch_matrix_exp(self, theta_tensor: torch.Tensor) -> torch.Tensor:
         """
-        x     : [B, D]  描述子
-        theta : scalar  or  [B] / [B,1]  弧度
-        out   : [B, D]  旋转后描述子
+        theta_tensor : [B] 或 [B,1]
+        return      : [B, D, D]
+        """
+        B = theta_tensor.numel() if theta_tensor.dim() == 1 else theta_tensor.size(0)
+        A = self.generator.unsqueeze(0).expand(B, -1, -1)       # [B,D,D]
+        the = theta_tensor.view(B, 1, 1)                        # [B,1,1]
+        return torch.matrix_exp(the * A)                        # [B,D,D]
+
+    def forward(self, x: torch.Tensor, theta) -> torch.Tensor:
+        """
+        x     : [B, D]
+        theta : scalar / [B] / [B,1] / None  （类型随意，自动转换）
+        out   : [B, D]
         """
         if theta is None:
-            return x  # 不旋转
+            return x
 
-        if theta.dim() == 0:                     # 标量 θ → 共用一张 R
-            R = torch.matrix_exp(theta * self.generator)       # [D,D]
-            return F.linear(x, R)                               # [B,D]
-        else:                                      # 批量 θ
-            R = self._batch_matrix_exp(theta)                   # [B,D,D]
-            return torch.bmm(x.unsqueeze(1), R).squeeze(1)      # [B,D]
+        theta_t = self._to_theta_tensor(theta, device=x.device, dtype=x.dtype)
 
-    # 保持原 API：steer_descriptions(desc, theta, normalize=True)
+        if theta_t.dim() == 0:  # 标量 θ → 共用一张 R
+            R = torch.matrix_exp(theta_t * self.generator)  # [D,D]
+            return F.linear(x, R)                           # [B,D]
+
+        # 批量 θ：支持 [B] / [B,1]
+        if theta_t.dim() == 1:
+            # [B] → [B,1]
+            theta_t = theta_t.view(-1, 1)
+
+        R = self._batch_matrix_exp(theta_t)                 # [B,D,D]
+        return torch.bmm(x.unsqueeze(1), R).squeeze(1)      # [B,D]
+
     def steer_descriptions(self, desc, theta, normalize: bool = False):
         if theta is None:
             return desc
-        desc = self.forward(desc, theta)
-        return F.normalize(desc, dim=-1) if normalize else desc
-
+        out = self.forward(desc, theta)
+        return F.normalize(out, dim=-1) if normalize else out
 
 # ------------------------------------------------------------------ #
 # Attention Steerers

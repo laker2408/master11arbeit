@@ -1,83 +1,257 @@
-import random
+# -*- coding: utf-8 -*-
 import json
+import random
 from pathlib import Path
-from PIL import Image
+from typing import Dict, List, Tuple
+
 import numpy as np
 import torch
+from PIL import Image
 from torch.utils.data import Dataset
 from torchvision import transforms
-from utils.depth_utils import depth2pc
+
+from utils.depth_utils import depth2pc  # 需已提供
+
+IMNET_MEAN = [0.485, 0.456, 0.406]
+IMNET_STD  = [0.229, 0.224, 0.225]
+
+
+def _img64_tensor(im: Image.Image, imnet_norm: bool = True) -> torch.Tensor:
+    tfm = [transforms.Resize((64, 64)), transforms.ToTensor()]
+    if imnet_norm:
+        tfm.append(transforms.Normalize(IMNET_MEAN, IMNET_STD))
+    return transforms.Compose(tfm)(im)
+
+
+def _split_of(path: Path) -> str:
+    parts = set(path.resolve().parts)
+    for s in ("Easy", "Medium", "Hard"):
+        if s in parts:
+            return s
+    return "Unknown"
 
 
 class NewPatchDataset(Dataset):
-    def __init__(self, root, N=512, tfm=None):
-        self.root = Path(root)
-        self.N, self.tfm = N, tfm
-        self.items = []
+    """
+    GazeboRotationPatch 三元组数据集（稳健版）
 
-        self.K_dict = {}
-        for obj in self.root.iterdir():
-            if not obj.is_dir():
+    三元组：
+      a = before(feature_k)
+      p = after_i(feature_k)         # 遍历同一 feature 下所有 after_i
+      n = before(feature_j, j!=k)    # 同一物体；优先同难度；可选 hard-negative
+
+    返回（默认图像分支 + 点云占位）：
+      a_i, p_i, n_i : (3,64,64) float32
+      a_p, p_p, n_p : (N,3) float32
+      a_has, p_has, n_has : bool
+      fid : int   # feature id（用于 batch 内 hard positive/negative 挖矿）
+      split : str # 'Easy'|'Medium'|'Hard'
+    """
+
+    def __init__(
+        self,
+        root: str,
+        N: int = 512,
+        imnet_norm: bool = True,
+        seed: int | None = None,
+        neg_same_split: bool = True,
+        hard_negative: bool = False,
+        hard_topk: int = 5,          # hard-negative 从 top-k 内随机选择，避免过拟合同一 n
+    ):
+        self.root = Path(root).resolve()
+        self.N = int(N)
+        self.imnet_norm = bool(imnet_norm)
+        self.neg_same_split = bool(neg_same_split)
+        self.hard_negative = bool(hard_negative)
+        self.hard_topk = int(hard_topk)
+        if seed is not None:
+            random.seed(seed)
+
+        # --- 索引结构 ---
+        self.object_K: Dict[Path, np.ndarray] = {}          # obj_root -> K_full (3x3)
+        self.feature_info: Dict[Path, dict] = {}            # feature_dir -> {K_crop, obj_root, split, pos(u,v), patch_wh}
+        self.items: List[Tuple[Path, str, str]] = []        # (feature_dir, before_name, after_name)
+        self.obj_split2features: Dict[Tuple[Path, str], List[Path]] = {}  # (obj_root, split) -> [feature_dirs]
+
+        # 1) 扫描对象目录并读取 metadata.json
+        obj_dirs = [p for p in self.root.iterdir() if p.is_dir()]
+        for obj in sorted(obj_dirs):
+            meta_p = obj / "metadata.json"
+            if not meta_p.exists():
                 continue
-            meta = obj / 'metadata.json'
-            if meta.exists():
-                with open(meta) as f:
-                    intr = json.load(f).get("camera_intrinsics", {})
-                fx = intr.get("fx", 1.0)
-                fy = intr.get("fy", 1.0)
-                cx = intr.get("cx", 0.5)
-                cy = intr.get("cy", 0.5)
-                K = np.array([[fx, 0, cx], [0, fy, cy], [0, 0, 1]], np.float32)
-            else:
-                K = np.eye(3, dtype=np.float32)
-            self.K_dict[str(obj)] = K
+            with open(meta_p, "r") as f:
+                meta = json.load(f)
 
-        for feat in self.root.glob('**/feature_*'):
-            b_imgs = [f for f in feat.iterdir() if f.name.startswith('patch_before') and f.suffix == '.png' and '_depth' not in f.name]
-            a_imgs = [f for f in feat.iterdir() if f.name.startswith('patch_after') and f.suffix == '.png' and '_depth' not in f.name]
-            if b_imgs and a_imgs:
-                self.items.append((feat, b_imgs[0].name, a_imgs[0].name))
+            intr = meta.get("camera_intrinsics", {})
+            fx = float(intr.get("fx", 0.0)); fy = float(intr.get("fy", 0.0))
+            cx = float(intr.get("cx", 0.0)); cy = float(intr.get("cy", 0.0))
+            K_full = np.array([[fx, 0, cx],
+                               [0, fy, cy],
+                               [0,  0,  1]], dtype=np.float32)
+            obj_root = obj.resolve()
+            self.object_K[obj_root] = K_full
 
-        self.before_dict = {
-            str(f): [p for p in f.iterdir() if p.name.startswith('patch_before') and p.suffix == '.png' and '_depth' not in p.name]
-            for f in self.root.glob('**/feature_*')
-        }
+            for feat in meta.get("valid_features", []):
+                pos = feat.get("position", None)
+                if not (isinstance(pos, list) and len(pos) == 2):
+                    continue
+                u, v = float(pos[0]), float(pos[1])
+                paths = feat.get("paths", {})
+                for split in ("Easy", "Medium", "Hard"):
+                    for rel in paths.get(split, []):
+                        feat_dir = (self.root / rel).resolve()
+                        if not feat_dir.is_dir():
+                            continue
+                        before_list = sorted([
+                            x for x in feat_dir.iterdir()
+                            if x.suffix == ".png" and x.name.startswith("patch_before") and "_depth" not in x.name
+                        ])
+                        if not before_list:
+                            continue
+                        try:
+                            with Image.open(before_list[0]) as im0:
+                                Wp, Hp = im0.size  # PIL: (W,H)
+                        except Exception:
+                            continue
 
-    def __len__(self):
+                        x0 = u - Wp / 2.0
+                        y0 = v - Hp / 2.0
+                        K_crop = K_full.copy()
+                        K_crop[0, 2] = K_full[0, 2] - x0
+                        K_crop[1, 2] = K_full[1, 2] - y0
+
+                        self.feature_info[feat_dir] = {
+                            "K_crop": K_crop.astype(np.float32),
+                            "obj_root": obj_root,
+                            "split": split,
+                            "pos": (u, v),
+                            "patch_wh": (Wp, Hp),
+                        }
+                        self.obj_split2features.setdefault((obj_root, split), []).append(feat_dir)
+
+        # 2) 每个 feature_* 目录的每一张 after_i 生成一条样本（保持 a 固定为 before）
+        for feat_dir, info in sorted(self.feature_info.items(), key=lambda kv: str(kv[0])):
+            files = sorted(list(feat_dir.iterdir()))
+            b_imgs = [f for f in files if f.suffix == ".png" and f.name.startswith("patch_before") and "_depth" not in f.name]
+            a_imgs = [f for f in files if f.suffix == ".png" and f.name.startswith("patch_after")  and "_depth" not in f.name]
+            if not b_imgs or not a_imgs:
+                continue
+            before_name = b_imgs[0].name
+            for a in a_imgs:
+                self.items.append((feat_dir, before_name, a.name))
+
+        if not self.items:
+            raise RuntimeError(f"No valid triplets found under {self.root}")
+
+        # 3) feature_dir -> fid
+        self.feat2id: Dict[Path, int] = {fd: i for i, fd in enumerate(sorted(self.feature_info.keys(), key=str))}
+
+    def __len__(self) -> int:
         return len(self.items)
 
-    def _load(self, folder: Path, img_name: str):
-        img = Image.open(folder / img_name).convert('RGB')
-        dep_path = folder / img_name.replace('.png', '_depth.png')
-        dep, has_depth = None, False
-        if dep_path.exists():
-            dep = np.array(Image.open(dep_path)).astype(np.float32) / 1000.0
-            has_depth = True
-# ✅ 强制 Resize 成 64×64
-        if self.tfm:
-            img = self.tfm(img)
+    # ---------- 内部工具 ----------
+
+    def _load_rgb_depth_pts(self, folder: Path, img_name: str):
+        """返回 (img_t:(3,64,64), pts:(N,3), has_depth:bool)"""
+        folder = folder.resolve()
+        img_p = folder / img_name
+        dep_p = folder / img_name.replace(".png", "_depth.png")
+
+        with Image.open(img_p) as im:
+            im = im.convert("RGB")
+            img_t = _img64_tensor(im, self.imnet_norm)
+
+        has_depth = dep_p.exists()
+        if not has_depth:
+            pts = torch.zeros(self.N, 3, dtype=torch.float32)
+            return img_t, pts, False
+
+        dep = np.array(Image.open(dep_p), dtype=np.float32) / 1000.0  # mm -> m
+        K_crop = self.feature_info[folder]["K_crop"]
+
+        pts_np = depth2pc(dep, K_crop, self.N)
+        pts = pts_np if isinstance(pts_np, torch.Tensor) else torch.from_numpy(np.asarray(pts_np))
+        pts = pts.to(dtype=torch.float32)
+
+        if pts.ndim != 2 or pts.shape[1] != 3 or pts.shape[0] == 0:
+            pts = torch.zeros(self.N, 3, dtype=torch.float32)
+        elif pts.shape[0] > self.N:
+            idx = torch.randperm(pts.shape[0])[:self.N]
+            pts = pts[idx]
+        elif pts.shape[0] < self.N:
+            rep = (self.N + pts.shape[0] - 1) // pts.shape[0]
+            pts = pts.repeat((rep, 1))[:self.N]
+
+        return img_t, pts, True
+
+    def _candidates_same_object(self, feat_dir: Path) -> List[Path]:
+        info = self.feature_info[feat_dir]
+        obj_root = info["obj_root"]
+        split = info["split"]
+
+        if self.neg_same_split:
+            pool = list(self.obj_split2features.get((obj_root, split), []))
         else:
-            img = transforms.Compose([
-                transforms.Resize((64, 64)),
-                transforms.ToTensor()
-            ])(img)
+            pool = []
+            for s in ("Easy", "Medium", "Hard"):
+                pool.extend(self.obj_split2features.get((obj_root, s), []))
+        pool = [p for p in pool if p != feat_dir]
+        if pool:
+            return pool
 
-        obj_folder = str(folder.parent.parent)
-        K = self.K_dict.get(obj_folder, np.eye(3))
-        pts = depth2pc(dep, K, self.N) if dep is not None else torch.zeros(self.N, 3)
-        return img, pts, has_depth
+        # 回退：同物体其它 split
+        all_pool = []
+        for s in ("Easy", "Medium", "Hard"):
+            all_pool.extend(self.obj_split2features.get((obj_root, s), []))
+        return [p for p in all_pool if p != feat_dir]
 
-    def __getitem__(self, idx):
-        folder, b_name, a_name = self.items[idx]
-        a_i, a_p, a_has = self._load(folder, b_name)
-        p_i, p_p, p_has = self._load(folder, a_name)
+    def _pick_negative_feature(self, feat_dir: Path) -> Path:
+        pool = self._candidates_same_object(feat_dir)
+        if not pool:
+            raise RuntimeError(f"No negative candidates for {feat_dir}")
 
-        candidates = [f for f, imgs in self.before_dict.items() if f != str(folder) and len(imgs) > 0]
-        if not candidates:
-            raise RuntimeError(f"No valid negative folders for index {idx}")
-        
-        neg_folder = random.choice(candidates)
-        neg_img = random.choice(self.before_dict[neg_folder])
+        if not self.hard_negative:
+            return random.choice(pool)
 
-        n_i, n_p, n_has = self._load(Path(neg_folder), neg_img.name)
-        return a_i, p_i, n_i, a_p, p_p, n_p, a_has, p_has, n_has
+        # hard-negative: 全图坐标最近的 top-k 中随机取 1，避免 n 恒定
+        k = max(1, min(self.hard_topk, len(pool)))
+        u0, v0 = self.feature_info[feat_dir]["pos"]
+        scored = []
+        for q in pool:
+            uq, vq = self.feature_info[q]["pos"]
+            d2 = (u0 - uq) ** 2 + (v0 - vq) ** 2
+            scored.append((d2, q))
+        scored.sort(key=lambda x: x[0])
+        return random.choice([q for _, q in scored[:k]])
+
+    # ---------- PyTorch 接口 ----------
+
+    def __getitem__(self, idx: int):
+        feat_dir, before_name, after_name = self.items[idx]
+
+        # anchor & positive
+        a_i, a_p, a_has = self._load_rgb_depth_pts(feat_dir, before_name)
+        p_i, p_p, p_has = self._load_rgb_depth_pts(feat_dir, after_name)
+
+        # negative（同物体，优先同难度）
+        neg_feat = self._pick_negative_feature(feat_dir)
+        neg_before_list = sorted([
+            x for x in neg_feat.iterdir()
+            if x.suffix == ".png" and x.name.startswith("patch_before") and "_depth" not in x.name
+        ])
+        if not neg_before_list:
+            neg_before_list = sorted([
+                x for x in neg_feat.iterdir()
+                if x.suffix == ".png" and x.name.startswith("patch_after") and "_depth" not in x.name
+            ])
+            if not neg_before_list:
+                raise RuntimeError(f"No images found in negative feature dir: {neg_feat}")
+
+        neg_name = neg_before_list[0].name
+        n_i, n_p, n_has = self._load_rgb_depth_pts(neg_feat, neg_name)
+
+        fid = self.feat2id[feat_dir]
+        split = self.feature_info[feat_dir]["split"]
+
+        # 
+        return a_i, p_i, n_i, a_p, p_p, n_p, a_has, p_has, n_has, fid, split
