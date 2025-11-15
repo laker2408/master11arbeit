@@ -1,0 +1,97 @@
+nohup: ignoring input
+[Info] 加载预训练权重：/home/chen/projects/third_party/hardnet/pretrained/6Brown/hardnetBr6.pth
+[Info] 预训练权重加载完成。
+[Info] 使用 steerer: att3
+[Info] loss_type=focal_triplet_weighted | margin=1.0 | gamma=5.0 | batch_reduce=min | anchor_swap=True
+train.py:28: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(ckpt_path, map_location="cpu")
+[Epoch 01] step 000000 | loss = 0.025500
+[Epoch 01] step 000050 | loss = 0.022757
+[Epoch 01] avg_train_loss = 0.022726
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch1.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.022726）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Info] 第 2 轮开始解冻 HardNet（lr_model=1e-05）。
+[Epoch 02] step 000100 | loss = 0.016739
+[Epoch 02] avg_train_loss = 0.016952
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch2.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.016952）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 03] step 000150 | loss = 0.013722
+[Epoch 03] step 000200 | loss = 0.011859
+[Epoch 03] avg_train_loss = 0.013808
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch3.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.013808）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 04] step 000250 | loss = 0.012533
+[Epoch 04] avg_train_loss = 0.012293
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch4.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.012293）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 05] step 000300 | loss = 0.012682
+[Epoch 05] avg_train_loss = 0.011707
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch5.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.011707）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 06] step 000350 | loss = 0.011074
+[Epoch 06] step 000400 | loss = 0.011276
+[Epoch 06] avg_train_loss = 0.011162
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch6.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.011162）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 07] step 000450 | loss = 0.010407
+[Epoch 07] avg_train_loss = 0.010794
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch7.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.010794）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 08] step 000500 | loss = 0.010593
+[Epoch 08] avg_train_loss = 0.010349
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch8.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.010349）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 09] step 000550 | loss = 0.009681
+[Epoch 09] step 000600 | loss = 0.010164
+[Epoch 09] avg_train_loss = 0.010170
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch9.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.010170）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 10] step 000650 | loss = 0.009850
+[Epoch 10] avg_train_loss = 0.009855
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch10.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.009855）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 11] step 000700 | loss = 0.009616
+[Epoch 11] avg_train_loss = 0.009658
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch11.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.009658）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 12] step 000750 | loss = 0.009375
+[Epoch 12] step 000800 | loss = 0.009607
+[Epoch 12] avg_train_loss = 0.009524
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch12.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.009524）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 13] step 000850 | loss = 0.008881
+[Epoch 13] avg_train_loss = 0.009304
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch13.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.009304）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 14] step 000900 | loss = 0.008946
+[Epoch 14] step 000950 | loss = 0.009280
+[Epoch 14] avg_train_loss = 0.009208
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch14.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.009208）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 15] step 001000 | loss = 0.008896
+[Epoch 15] avg_train_loss = 0.009072
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch15.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.009072）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 16] step 001050 | loss = 0.008684
+[Epoch 16] avg_train_loss = 0.008899
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch16.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.008899）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 17] step 001100 | loss = 0.009068
+[Epoch 17] step 001150 | loss = 0.008913
+[Epoch 17] avg_train_loss = 0.008743
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch17.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.008743）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 18] step 001200 | loss = 0.008837
+[Epoch 18] avg_train_loss = 0.008694
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch18.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.008694）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 19] step 001250 | loss = 0.008297
+[Epoch 19] avg_train_loss = 0.008517
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch19.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.008517）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Epoch 20] step 001300 | loss = 0.008445
+[Epoch 20] step 001350 | loss = 0.008498
+[Epoch 20] avg_train_loss = 0.008420
+[Info] 已保存：/home/chen/projects/master/checkpoints_att3_focalTriBr6/hardnetpp_steerer_epoch20.pth
+[Info] 🎯 更新 BEST（avg_train_loss=0.008420）：/home/chen/projects/master/checkpoints_att3_focalTriBr6/best_steerer.pth
+[Done] 训练结束。

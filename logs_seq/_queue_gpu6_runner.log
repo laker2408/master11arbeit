@@ -1,0 +1,9 @@
+[2025-09-11 01:10:58] START: GPU=6 | triplet_margin | att2 | seed=4 | log=/home/chen/projects/master/logs_seq/triplet_margin_att2_e80_bs256_s4.txt
+[2025-09-11 01:30:30] DONE : triplet_margin_att2_e80_bs256_s4
+[2025-09-11 01:30:30] START: GPU=6 | focal_triplet_weighted | att2 | seed=5 | log=/home/chen/projects/master/logs_seq/focal_triplet_weighted_att2_e80_bs256_s5.txt
+[2025-09-11 01:49:57] DONE : focal_triplet_weighted_att2_e80_bs256_s5
+[2025-09-11 01:49:57] START: GPU=6 | triplet_margin | att3 | seed=6 | log=/home/chen/projects/master/logs_seq/triplet_margin_att3_e80_bs256_s6.txt
+[2025-09-11 02:09:09] DONE : triplet_margin_att3_e80_bs256_s6
+[2025-09-11 02:09:09] START: GPU=6 | focal_triplet_weighted | att3 | seed=7 | log=/home/chen/projects/master/logs_seq/focal_triplet_weighted_att3_e80_bs256_s7.txt
+[2025-09-11 02:28:21] DONE : focal_triplet_weighted_att3_e80_bs256_s7
+[2025-09-11 02:28:21] GPU6 queue finished.

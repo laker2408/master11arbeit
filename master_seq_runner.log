@@ -1,0 +1,3 @@
+nohup: ignoring input
+[RUN] GPU=5 | triplet_margin | baseline | log=/home/chen/projects/master/logs_seq/triplet_margin_baseline_e80_s0.txt
+Terminated

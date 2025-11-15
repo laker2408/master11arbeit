@@ -1,8 +1,9 @@
+# newpatch_dataset.py — HardNet 对齐版（灰度 1×32×32）
 # -*- coding: utf-8 -*-
 import json
 import random
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Optional
 
 import numpy as np
 import torch
@@ -12,15 +13,15 @@ from torchvision import transforms
 
 from utils.depth_utils import depth2pc  # 需已提供
 
-IMNET_MEAN = [0.485, 0.456, 0.406]
-IMNET_STD  = [0.229, 0.224, 0.225]
 
-
-def _img64_tensor(im: Image.Image, imnet_norm: bool = True) -> torch.Tensor:
-    tfm = [transforms.Resize((64, 64)), transforms.ToTensor()]
-    if imnet_norm:
-        tfm.append(transforms.Normalize(IMNET_MEAN, IMNET_STD))
-    return transforms.Compose(tfm)(im)
+def _img32_gray_tensor(im: Image.Image) -> torch.Tensor:
+    """PIL.Image -> (1,32,32) tensor，灰度 + Resize + ToTensor"""
+    tfm = transforms.Compose([
+        transforms.Grayscale(num_output_channels=1),
+        transforms.Resize((32, 32)),
+        transforms.ToTensor(),              # [0,1]，不做 IMNET Normalize（HardNet 内部自带 input_norm）
+    ])
+    return tfm(im)
 
 
 def _split_of(path: Path) -> str:
@@ -41,29 +42,34 @@ class NewPatchDataset(Dataset):
       n = before(feature_j, j!=k)    # 同一物体；优先同难度；可选 hard-negative
 
     返回（默认图像分支 + 点云占位）：
-      a_i, p_i, n_i : (3,64,64) float32
+      a_i, p_i, n_i : (1,32,32) float32   # ← 与 HardNet 对齐（灰度 + 32×32）
       a_p, p_p, n_p : (N,3) float32
       a_has, p_has, n_has : bool
       fid : int   # feature id（用于 batch 内 hard positive/negative 挖矿）
       split : str # 'Easy'|'Medium'|'Hard'
+
+    说明：
+      若在 __init__ 传入 tfm_img（PIL->Tensor），将覆盖默认图像管线（可带噪声/增强），
+      但请确保输出形状仍为 (1,32,32) 以匹配 HardNet 输入。
+      本版不再支持 ImageNet Normalize；避免与 HardNet 的 input_norm 叠加。 
     """
 
     def __init__(
         self,
         root: str,
         N: int = 512,
-        imnet_norm: bool = True,
-        seed: int | None = None,
+        seed: Optional[int] = None,
         neg_same_split: bool = True,
         hard_negative: bool = False,
         hard_topk: int = 5,          # hard-negative 从 top-k 内随机选择，避免过拟合同一 n
+        tfm_img=None,                # 外部图像变换（PIL->Tensor），需输出 (1,32,32)
     ):
         self.root = Path(root).resolve()
         self.N = int(N)
-        self.imnet_norm = bool(imnet_norm)
         self.neg_same_split = bool(neg_same_split)
         self.hard_negative = bool(hard_negative)
         self.hard_topk = int(hard_topk)
+        self.tfm_img = tfm_img
         if seed is not None:
             random.seed(seed)
 
@@ -151,15 +157,18 @@ class NewPatchDataset(Dataset):
 
     # ---------- 内部工具 ----------
 
-    def _load_rgb_depth_pts(self, folder: Path, img_name: str):
-        """返回 (img_t:(3,64,64), pts:(N,3), has_depth:bool)"""
+    def _load_img_depth_pts(self, folder: Path, img_name: str):
+        """返回 (img_t:(1,32,32), pts:(N,3), has_depth:bool)"""
         folder = folder.resolve()
         img_p = folder / img_name
         dep_p = folder / img_name.replace(".png", "_depth.png")
 
         with Image.open(img_p) as im:
-            im = im.convert("RGB")
-            img_t = _img64_tensor(im, self.imnet_norm)
+            # 统一灰度通道；允许外部自定义 tfm_img 覆盖，但需保证输出为 (1,32,32)
+            if self.tfm_img is not None:
+                img_t = self.tfm_img(im)
+            else:
+                img_t = _img32_gray_tensor(im)
 
         has_depth = dep_p.exists()
         if not has_depth:
@@ -173,6 +182,7 @@ class NewPatchDataset(Dataset):
         pts = pts_np if isinstance(pts_np, torch.Tensor) else torch.from_numpy(np.asarray(pts_np))
         pts = pts.to(dtype=torch.float32)
 
+        # 容错与采样/补齐
         if pts.ndim != 2 or pts.shape[1] != 3 or pts.shape[0] == 0:
             pts = torch.zeros(self.N, 3, dtype=torch.float32)
         elif pts.shape[0] > self.N:
@@ -230,8 +240,8 @@ class NewPatchDataset(Dataset):
         feat_dir, before_name, after_name = self.items[idx]
 
         # anchor & positive
-        a_i, a_p, a_has = self._load_rgb_depth_pts(feat_dir, before_name)
-        p_i, p_p, p_has = self._load_rgb_depth_pts(feat_dir, after_name)
+        a_i, a_p, a_has = self._load_img_depth_pts(feat_dir, before_name)
+        p_i, p_p, p_has = self._load_img_depth_pts(feat_dir, after_name)
 
         # negative（同物体，优先同难度）
         neg_feat = self._pick_negative_feature(feat_dir)
@@ -248,10 +258,9 @@ class NewPatchDataset(Dataset):
                 raise RuntimeError(f"No images found in negative feature dir: {neg_feat}")
 
         neg_name = neg_before_list[0].name
-        n_i, n_p, n_has = self._load_rgb_depth_pts(neg_feat, neg_name)
+        n_i, n_p, n_has = self._load_img_depth_pts(neg_feat, neg_name)
 
         fid = self.feat2id[feat_dir]
         split = self.feature_info[feat_dir]["split"]
 
-        # 
         return a_i, p_i, n_i, a_p, p_p, n_p, a_has, p_has, n_has, fid, split

@@ -1,0 +1,8 @@
+nohup: ignoring input
+usage: train.py [-h] --data-root DATA_ROOT [--ckpt CKPT] [--out-dir OUT_DIR]
+                [--batch-size BATCH_SIZE] [--epochs EPOCHS] [--seed SEED]
+                [--device DEVICE] [--num-workers NUM_WORKERS]
+                [--freeze-epochs FREEZE_EPOCHS] [--lr-model LR_MODEL]
+                [--lr-steerer LR_STEERER] [--weight-decay WEIGHT_DECAY]
+                [--grad-clip GRAD_CLIP] [--ortho-reg ORTHO_REG]
+train.py: error: unrecognized arguments: --att 3

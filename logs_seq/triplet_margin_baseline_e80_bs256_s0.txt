@@ -1,0 +1,353 @@
+[Info] 加载预训练权重：/home/chen/projects/third_party/hardnet/pretrained/6Brown/hardnetBr6.pth
+[Info] 预训练权重加载完成。
+[Info] 使用纯 HardNet++（无 steerer）。
+[Info] loss_type=triplet_margin | margin=1.0 | gamma=5.0 | batch_reduce=min | anchor_swap=True
+/home/chen/projects/master/train.py:28: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(ckpt_path, map_location="cpu")
+[Epoch 01] step 000000 | loss = 1.300125
+[Epoch 01] step 000050 | loss = 1.207950
+[Epoch 01] avg_train_loss = 1.235806
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch1.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.235806）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 02] step 000100 | loss = 1.193271
+[Epoch 02] avg_train_loss = 1.190230
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch2.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.190230）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 03] step 000150 | loss = 1.166280
+[Epoch 03] step 000200 | loss = 1.172313
+[Epoch 03] avg_train_loss = 1.173017
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch3.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.173017）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 04] step 000250 | loss = 1.166383
+[Epoch 04] avg_train_loss = 1.163813
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch4.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.163813）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 05] step 000300 | loss = 1.154126
+[Epoch 05] avg_train_loss = 1.155669
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch5.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.155669）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 06] step 000350 | loss = 1.142382
+[Epoch 06] step 000400 | loss = 1.152712
+[Epoch 06] avg_train_loss = 1.148313
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch6.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.148313）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 07] step 000450 | loss = 1.138328
+[Epoch 07] avg_train_loss = 1.142477
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch7.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.142477）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 08] step 000500 | loss = 1.148409
+[Epoch 08] avg_train_loss = 1.137576
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch8.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.137576）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 09] step 000550 | loss = 1.140213
+[Epoch 09] step 000600 | loss = 1.129252
+[Epoch 09] avg_train_loss = 1.133244
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch9.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.133244）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 10] step 000650 | loss = 1.138677
+[Epoch 10] avg_train_loss = 1.131397
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch10.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.131397）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 11] step 000700 | loss = 1.126337
+[Epoch 11] avg_train_loss = 1.127181
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch11.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.127181）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 12] step 000750 | loss = 1.109077
+[Epoch 12] step 000800 | loss = 1.113781
+[Epoch 12] avg_train_loss = 1.123101
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch12.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.123101）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 13] step 000850 | loss = 1.119096
+[Epoch 13] avg_train_loss = 1.120909
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch13.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.120909）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 14] step 000900 | loss = 1.123962
+[Epoch 14] step 000950 | loss = 1.111947
+[Epoch 14] avg_train_loss = 1.119256
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch14.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.119256）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 15] step 001000 | loss = 1.128714
+[Epoch 15] avg_train_loss = 1.116123
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch15.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.116123）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 16] step 001050 | loss = 1.118610
+[Epoch 16] avg_train_loss = 1.115298
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch16.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.115298）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 17] step 001100 | loss = 1.108616
+[Epoch 17] step 001150 | loss = 1.107789
+[Epoch 17] avg_train_loss = 1.112965
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch17.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.112965）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 18] step 001200 | loss = 1.112264
+[Epoch 18] avg_train_loss = 1.110946
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch18.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.110946）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 19] step 001250 | loss = 1.098397
+[Epoch 19] avg_train_loss = 1.108460
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch19.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.108460）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 20] step 001300 | loss = 1.113666
+[Epoch 20] step 001350 | loss = 1.110770
+[Epoch 20] avg_train_loss = 1.106917
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch20.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.106917）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 21] step 001400 | loss = 1.112739
+[Epoch 21] avg_train_loss = 1.105265
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch21.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.105265）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 22] step 001450 | loss = 1.108438
+[Epoch 22] avg_train_loss = 1.104448
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch22.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.104448）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 23] step 001500 | loss = 1.092914
+[Epoch 23] step 001550 | loss = 1.095932
+[Epoch 23] avg_train_loss = 1.102209
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch23.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.102209）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 24] step 001600 | loss = 1.109867
+[Epoch 24] avg_train_loss = 1.101313
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch24.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.101313）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 25] step 001650 | loss = 1.108940
+[Epoch 25] avg_train_loss = 1.098539
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch25.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.098539）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 26] step 001700 | loss = 1.091164
+[Epoch 26] step 001750 | loss = 1.095841
+[Epoch 26] avg_train_loss = 1.097266
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch26.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.097266）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 27] step 001800 | loss = 1.095929
+[Epoch 27] avg_train_loss = 1.097086
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch27.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.097086）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 28] step 001850 | loss = 1.105489
+[Epoch 28] step 001900 | loss = 1.089828
+[Epoch 28] avg_train_loss = 1.095073
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch28.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.095073）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 29] step 001950 | loss = 1.090696
+[Epoch 29] avg_train_loss = 1.094152
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch29.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.094152）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 30] step 002000 | loss = 1.100266
+[Epoch 30] avg_train_loss = 1.093424
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch30.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.093424）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 31] step 002050 | loss = 1.087819
+[Epoch 31] step 002100 | loss = 1.095185
+[Epoch 31] avg_train_loss = 1.091798
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch31.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.091798）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 32] step 002150 | loss = 1.082240
+[Epoch 32] avg_train_loss = 1.089764
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch32.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.089764）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 33] step 002200 | loss = 1.089473
+[Epoch 33] avg_train_loss = 1.090011
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch33.pth
+[Epoch 34] step 002250 | loss = 1.093707
+[Epoch 34] step 002300 | loss = 1.081499
+[Epoch 34] avg_train_loss = 1.088183
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch34.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.088183）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 35] step 002350 | loss = 1.093255
+[Epoch 35] avg_train_loss = 1.086534
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch35.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.086534）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 36] step 002400 | loss = 1.089611
+[Epoch 36] avg_train_loss = 1.086125
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch36.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.086125）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 37] step 002450 | loss = 1.085617
+[Epoch 37] step 002500 | loss = 1.090759
+[Epoch 37] avg_train_loss = 1.084330
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch37.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.084330）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 38] step 002550 | loss = 1.084943
+[Epoch 38] avg_train_loss = 1.084118
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch38.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.084118）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 39] step 002600 | loss = 1.088562
+[Epoch 39] step 002650 | loss = 1.080550
+[Epoch 39] avg_train_loss = 1.082830
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch39.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.082830）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 40] step 002700 | loss = 1.082433
+[Epoch 40] avg_train_loss = 1.082107
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch40.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.082107）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 41] step 002750 | loss = 1.070754
+[Epoch 41] avg_train_loss = 1.080815
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch41.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.080815）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 42] step 002800 | loss = 1.083493
+[Epoch 42] step 002850 | loss = 1.083610
+[Epoch 42] avg_train_loss = 1.079577
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch42.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.079577）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 43] step 002900 | loss = 1.081547
+[Epoch 43] avg_train_loss = 1.078709
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch43.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.078709）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 44] step 002950 | loss = 1.095249
+[Epoch 44] avg_train_loss = 1.078560
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch44.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.078560）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 45] step 003000 | loss = 1.073897
+[Epoch 45] step 003050 | loss = 1.069384
+[Epoch 45] avg_train_loss = 1.078250
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch45.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.078250）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 46] step 003100 | loss = 1.079583
+[Epoch 46] avg_train_loss = 1.076595
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch46.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.076595）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 47] step 003150 | loss = 1.071314
+[Epoch 47] avg_train_loss = 1.075085
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch47.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.075085）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 48] step 003200 | loss = 1.085574
+[Epoch 48] step 003250 | loss = 1.070931
+[Epoch 48] avg_train_loss = 1.074650
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch48.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.074650）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 49] step 003300 | loss = 1.074529
+[Epoch 49] avg_train_loss = 1.074994
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch49.pth
+[Epoch 50] step 003350 | loss = 1.062468
+[Epoch 50] avg_train_loss = 1.073146
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch50.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.073146）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 51] step 003400 | loss = 1.060549
+[Epoch 51] step 003450 | loss = 1.072170
+[Epoch 51] avg_train_loss = 1.072141
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch51.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.072141）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 52] step 003500 | loss = 1.074430
+[Epoch 52] avg_train_loss = 1.071632
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch52.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.071632）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 53] step 003550 | loss = 1.071375
+[Epoch 53] step 003600 | loss = 1.073643
+[Epoch 53] avg_train_loss = 1.071219
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch53.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.071219）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 54] step 003650 | loss = 1.071293
+[Epoch 54] avg_train_loss = 1.069538
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch54.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.069538）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 55] step 003700 | loss = 1.064459
+[Epoch 55] avg_train_loss = 1.068548
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch55.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.068548）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 56] step 003750 | loss = 1.062874
+[Epoch 56] step 003800 | loss = 1.079791
+[Epoch 56] avg_train_loss = 1.068471
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch56.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.068471）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 57] step 003850 | loss = 1.068341
+[Epoch 57] avg_train_loss = 1.066936
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch57.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.066936）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 58] step 003900 | loss = 1.075695
+[Epoch 58] avg_train_loss = 1.067687
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch58.pth
+[Epoch 59] step 003950 | loss = 1.068122
+[Epoch 59] step 004000 | loss = 1.068949
+[Epoch 59] avg_train_loss = 1.066384
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch59.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.066384）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 60] step 004050 | loss = 1.056918
+[Epoch 60] avg_train_loss = 1.065681
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch60.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.065681）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 61] step 004100 | loss = 1.076165
+[Epoch 61] avg_train_loss = 1.064745
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch61.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.064745）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 62] step 004150 | loss = 1.061836
+[Epoch 62] step 004200 | loss = 1.062458
+[Epoch 62] avg_train_loss = 1.063459
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch62.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.063459）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 63] step 004250 | loss = 1.077875
+[Epoch 63] avg_train_loss = 1.062901
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch63.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.062901）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 64] step 004300 | loss = 1.058592
+[Epoch 64] step 004350 | loss = 1.063000
+[Epoch 64] avg_train_loss = 1.062394
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch64.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.062394）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 65] step 004400 | loss = 1.054664
+[Epoch 65] avg_train_loss = 1.061871
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch65.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.061871）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 66] step 004450 | loss = 1.062598
+[Epoch 66] avg_train_loss = 1.061092
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch66.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.061092）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 67] step 004500 | loss = 1.065004
+[Epoch 67] step 004550 | loss = 1.067563
+[Epoch 67] avg_train_loss = 1.060948
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch67.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.060948）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 68] step 004600 | loss = 1.060230
+[Epoch 68] avg_train_loss = 1.059783
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch68.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.059783）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 69] step 004650 | loss = 1.048427
+[Epoch 69] avg_train_loss = 1.058506
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch69.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.058506）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 70] step 004700 | loss = 1.056337
+[Epoch 70] step 004750 | loss = 1.064437
+[Epoch 70] avg_train_loss = 1.058389
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch70.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.058389）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 71] step 004800 | loss = 1.056764
+[Epoch 71] avg_train_loss = 1.057306
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch71.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.057306）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 72] step 004850 | loss = 1.064782
+[Epoch 72] avg_train_loss = 1.057099
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch72.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.057099）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 73] step 004900 | loss = 1.053674
+[Epoch 73] step 004950 | loss = 1.059533
+[Epoch 73] avg_train_loss = 1.056095
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch73.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.056095）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 74] step 005000 | loss = 1.050261
+[Epoch 74] avg_train_loss = 1.055694
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch74.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.055694）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 75] step 005050 | loss = 1.051821
+[Epoch 75] avg_train_loss = 1.054497
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch75.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.054497）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 76] step 005100 | loss = 1.048196
+[Epoch 76] step 005150 | loss = 1.047997
+[Epoch 76] avg_train_loss = 1.053581
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch76.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.053581）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 77] step 005200 | loss = 1.053946
+[Epoch 77] avg_train_loss = 1.052697
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch77.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.052697）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 78] step 005250 | loss = 1.059629
+[Epoch 78] step 005300 | loss = 1.051963
+[Epoch 78] avg_train_loss = 1.052548
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch78.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.052548）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 79] step 005350 | loss = 1.056598
+[Epoch 79] avg_train_loss = 1.052106
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch79.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.052106）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Epoch 80] step 005400 | loss = 1.055252
+[Epoch 80] avg_train_loss = 1.051339
+[Info] 已保存：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/hardnetpp_epoch80.pth
+[Info] 🎯 更新 BEST（avg_train_loss=1.051339）：/home/chen/projects/master/checkpoints_seq/triplet_margin_baseline_e80_bs256_s0/best.pth
+[Done] 训练结束。

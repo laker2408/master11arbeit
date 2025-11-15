@@ -1,0 +1,230 @@
+nohup: ignoring input
+[Info] Device: cuda:5
+[Info] 训练样本数：17499  | batch=256 | workers=4
+[Info] 加载预训练权重：/home/chen/projects/third_party/hardnet/pretrained/3rd_party/HardNetPS/HardNetPS.pth
+/home/chen/projects/master/train.py:317: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(ckpt_path, map_location="cpu")
+[Info] 预训练权重加载完成。
+[Info] 使用 steerer: att3
+[Info] 训练轮次：从 epoch 1 到 50（含） | freeze-epochs=1
+[Epoch 01] step 000000 | loss = 1.315267
+[Epoch 01] step 000050 | loss = 1.289248
+[Epoch 01] mean loss = 1.310516
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch1.pth
+[Best] 新的最优权重（mean loss = 1.310516）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Info] 第 2 轮开始解冻 HardNet（lr_model=1e-05）。
+[Epoch 02] step 000100 | loss = 1.184217
+[Epoch 02] mean loss = 1.180775
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch2.pth
+[Best] 新的最优权重（mean loss = 1.180775）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 03] step 000150 | loss = 1.063848
+[Epoch 03] step 000200 | loss = 1.033726
+[Epoch 03] mean loss = 1.048887
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch3.pth
+[Best] 新的最优权重（mean loss = 1.048887）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 04] step 000250 | loss = 1.024399
+[Epoch 04] mean loss = 1.025842
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch4.pth
+[Best] 新的最优权重（mean loss = 1.025842）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 05] step 000300 | loss = 1.019391
+[Epoch 05] mean loss = 1.018027
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch5.pth
+[Best] 新的最优权重（mean loss = 1.018027）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 06] step 000350 | loss = 1.015310
+[Epoch 06] step 000400 | loss = 1.012213
+[Epoch 06] mean loss = 1.013858
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch6.pth
+[Best] 新的最优权重（mean loss = 1.013858）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 07] step 000450 | loss = 1.010329
+[Epoch 07] mean loss = 1.011127
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch7.pth
+[Best] 新的最优权重（mean loss = 1.011127）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 08] step 000500 | loss = 1.009724
+[Epoch 08] mean loss = 1.009305
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch8.pth
+[Best] 新的最优权重（mean loss = 1.009305）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 09] step 000550 | loss = 1.008179
+[Epoch 09] step 000600 | loss = 1.008181
+[Epoch 09] mean loss = 1.007911
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch9.pth
+[Best] 新的最优权重（mean loss = 1.007911）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 10] step 000650 | loss = 1.007288
+[Epoch 10] mean loss = 1.006959
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch10.pth
+[Best] 新的最优权重（mean loss = 1.006959）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 11] step 000700 | loss = 1.006620
+[Epoch 11] mean loss = 1.006032
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch11.pth
+[Best] 新的最优权重（mean loss = 1.006032）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 12] step 000750 | loss = 1.005691
+[Epoch 12] step 000800 | loss = 1.005241
+[Epoch 12] mean loss = 1.005393
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch12.pth
+[Best] 新的最优权重（mean loss = 1.005393）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 13] step 000850 | loss = 1.004537
+[Epoch 13] mean loss = 1.004782
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch13.pth
+[Best] 新的最优权重（mean loss = 1.004782）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 14] step 000900 | loss = 1.004604
+[Epoch 14] step 000950 | loss = 1.003801
+[Epoch 14] mean loss = 1.004328
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch14.pth
+[Best] 新的最优权重（mean loss = 1.004328）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 15] step 001000 | loss = 1.004441
+[Epoch 15] mean loss = 1.003947
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch15.pth
+[Best] 新的最优权重（mean loss = 1.003947）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 16] step 001050 | loss = 1.003470
+[Epoch 16] mean loss = 1.003616
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch16.pth
+[Best] 新的最优权重（mean loss = 1.003616）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 17] step 001100 | loss = 1.003115
+[Epoch 17] step 001150 | loss = 1.003139
+[Epoch 17] mean loss = 1.003309
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch17.pth
+[Best] 新的最优权重（mean loss = 1.003309）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 18] step 001200 | loss = 1.003110
+[Epoch 18] mean loss = 1.003056
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch18.pth
+[Best] 新的最优权重（mean loss = 1.003056）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 19] step 001250 | loss = 1.002770
+[Epoch 19] mean loss = 1.002822
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch19.pth
+[Best] 新的最优权重（mean loss = 1.002822）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 20] step 001300 | loss = 1.002565
+[Epoch 20] step 001350 | loss = 1.002768
+[Epoch 20] mean loss = 1.002588
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch20.pth
+[Best] 新的最优权重（mean loss = 1.002588）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 21] step 001400 | loss = 1.002481
+[Epoch 21] mean loss = 1.002412
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch21.pth
+[Best] 新的最优权重（mean loss = 1.002412）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 22] step 001450 | loss = 1.002493
+[Epoch 22] mean loss = 1.002254
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch22.pth
+[Best] 新的最优权重（mean loss = 1.002254）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 23] step 001500 | loss = 1.002140
+[Epoch 23] step 001550 | loss = 1.001873
+[Epoch 23] mean loss = 1.002092
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch23.pth
+[Best] 新的最优权重（mean loss = 1.002092）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 24] step 001600 | loss = 1.001929
+[Epoch 24] mean loss = 1.001968
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch24.pth
+[Best] 新的最优权重（mean loss = 1.001968）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 25] step 001650 | loss = 1.001846
+[Epoch 25] mean loss = 1.001817
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch25.pth
+[Best] 新的最优权重（mean loss = 1.001817）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 26] step 001700 | loss = 1.001853
+[Epoch 26] step 001750 | loss = 1.001797
+[Epoch 26] mean loss = 1.001727
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch26.pth
+[Best] 新的最优权重（mean loss = 1.001727）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 27] step 001800 | loss = 1.001568
+[Epoch 27] mean loss = 1.001615
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch27.pth
+[Best] 新的最优权重（mean loss = 1.001615）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 28] step 001850 | loss = 1.001608
+[Epoch 28] step 001900 | loss = 1.001395
+[Epoch 28] mean loss = 1.001512
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch28.pth
+[Best] 新的最优权重（mean loss = 1.001512）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 29] step 001950 | loss = 1.001589
+[Epoch 29] mean loss = 1.001431
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch29.pth
+[Best] 新的最优权重（mean loss = 1.001431）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 30] step 002000 | loss = 1.001396
+[Epoch 30] mean loss = 1.001352
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch30.pth
+[Best] 新的最优权重（mean loss = 1.001352）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 31] step 002050 | loss = 1.001401
+[Epoch 31] step 002100 | loss = 1.001305
+[Epoch 31] mean loss = 1.001277
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch31.pth
+[Best] 新的最优权重（mean loss = 1.001277）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 32] step 002150 | loss = 1.001212
+[Epoch 32] mean loss = 1.001204
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch32.pth
+[Best] 新的最优权重（mean loss = 1.001204）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 33] step 002200 | loss = 1.001140
+[Epoch 33] mean loss = 1.001138
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch33.pth
+[Best] 新的最优权重（mean loss = 1.001138）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 34] step 002250 | loss = 1.001079
+[Epoch 34] step 002300 | loss = 1.000956
+[Epoch 34] mean loss = 1.001065
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch34.pth
+[Best] 新的最优权重（mean loss = 1.001065）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 35] step 002350 | loss = 1.000997
+[Epoch 35] mean loss = 1.001018
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch35.pth
+[Best] 新的最优权重（mean loss = 1.001018）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 36] step 002400 | loss = 1.000963
+[Epoch 36] mean loss = 1.000960
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch36.pth
+[Best] 新的最优权重（mean loss = 1.000960）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 37] step 002450 | loss = 1.000883
+[Epoch 37] step 002500 | loss = 1.000916
+[Epoch 37] mean loss = 1.000904
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch37.pth
+[Best] 新的最优权重（mean loss = 1.000904）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 38] step 002550 | loss = 1.000925
+[Epoch 38] mean loss = 1.000853
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch38.pth
+[Best] 新的最优权重（mean loss = 1.000853）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 39] step 002600 | loss = 1.000859
+[Epoch 39] step 002650 | loss = 1.000857
+[Epoch 39] mean loss = 1.000803
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch39.pth
+[Best] 新的最优权重（mean loss = 1.000803）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 40] step 002700 | loss = 1.000663
+[Epoch 40] mean loss = 1.000749
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch40.pth
+[Best] 新的最优权重（mean loss = 1.000749）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 41] step 002750 | loss = 1.000642
+[Epoch 41] mean loss = 1.000685
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch41.pth
+[Best] 新的最优权重（mean loss = 1.000685）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 42] step 002800 | loss = 1.000681
+[Epoch 42] step 002850 | loss = 1.000575
+[Epoch 42] mean loss = 1.000608
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch42.pth
+[Best] 新的最优权重（mean loss = 1.000608）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 43] step 002900 | loss = 1.000607
+[Epoch 43] mean loss = 1.000524
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch43.pth
+[Best] 新的最优权重（mean loss = 1.000524）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 44] step 002950 | loss = 1.000487
+[Epoch 44] mean loss = 1.000421
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch44.pth
+[Best] 新的最优权重（mean loss = 1.000421）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 45] step 003000 | loss = 1.000314
+[Epoch 45] step 003050 | loss = 1.000429
+[Epoch 45] mean loss = 1.000351
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch45.pth
+[Best] 新的最优权重（mean loss = 1.000351）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 46] step 003100 | loss = 1.000175
+[Epoch 46] mean loss = 1.000305
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch46.pth
+[Best] 新的最优权重（mean loss = 1.000305）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 47] step 003150 | loss = 1.000394
+[Epoch 47] mean loss = 1.000250
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch47.pth
+[Best] 新的最优权重（mean loss = 1.000250）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 48] step 003200 | loss = 1.000199
+[Epoch 48] step 003250 | loss = 1.000161
+[Epoch 48] mean loss = 1.000222
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch48.pth
+[Best] 新的最优权重（mean loss = 1.000222）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 49] step 003300 | loss = 0.999927
+[Epoch 49] mean loss = 1.000192
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch49.pth
+[Best] 新的最优权重（mean loss = 1.000192）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Epoch 50] step 003350 | loss = 1.000073
+[Epoch 50] mean loss = 1.000171
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_epoch50.pth
+[Best] 新的最优权重（mean loss = 1.000171）：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth
+[Done] 训练结束。
+[Summary] 本次最优权重：/home/chen/projects/master/checkpoints_hardnetpp_att3_ps/hardnetpp_steerer_best.pth（mean loss = 1.000171）

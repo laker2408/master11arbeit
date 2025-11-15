@@ -1,0 +1,229 @@
+nohup: ignoring input
+[Info] Device: cuda:2
+[Info] 训练样本数：17499  | batch=256 | workers=4
+[Info] 加载预训练权重：/home/chen/projects/third_party/hardnet/pretrained/3rd_party/HardNetPS/HardNetPS.pth
+/home/chen/projects/master/train.py:317: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(ckpt_path, map_location="cpu")
+[Info] 预训练权重加载完成。
+[Info] 使用纯 HardNet++（无 steerer）。
+[Info] 训练轮次：从 epoch 1 到 50（含） | freeze-epochs=0
+[Epoch 01] step 000000 | loss = 1.304091
+[Epoch 01] step 000050 | loss = 1.142015
+[Epoch 01] mean loss = 1.198360
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch1.pth
+[Best] 新的最优权重（mean loss = 1.198360）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 02] step 000100 | loss = 1.073978
+[Epoch 02] mean loss = 1.076563
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch2.pth
+[Best] 新的最优权重（mean loss = 1.076563）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 03] step 000150 | loss = 1.049559
+[Epoch 03] step 000200 | loss = 1.039323
+[Epoch 03] mean loss = 1.045102
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch3.pth
+[Best] 新的最优权重（mean loss = 1.045102）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 04] step 000250 | loss = 1.028150
+[Epoch 04] mean loss = 1.033241
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch4.pth
+[Best] 新的最优权重（mean loss = 1.033241）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 05] step 000300 | loss = 1.026494
+[Epoch 05] mean loss = 1.026262
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch5.pth
+[Best] 新的最优权重（mean loss = 1.026262）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 06] step 000350 | loss = 1.020342
+[Epoch 06] step 000400 | loss = 1.020462
+[Epoch 06] mean loss = 1.021861
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch6.pth
+[Best] 新的最优权重（mean loss = 1.021861）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 07] step 000450 | loss = 1.018797
+[Epoch 07] mean loss = 1.018503
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch7.pth
+[Best] 新的最优权重（mean loss = 1.018503）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 08] step 000500 | loss = 1.015700
+[Epoch 08] mean loss = 1.016131
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch8.pth
+[Best] 新的最优权重（mean loss = 1.016131）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 09] step 000550 | loss = 1.014845
+[Epoch 09] step 000600 | loss = 1.012337
+[Epoch 09] mean loss = 1.014067
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch9.pth
+[Best] 新的最优权重（mean loss = 1.014067）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 10] step 000650 | loss = 1.012457
+[Epoch 10] mean loss = 1.012681
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch10.pth
+[Best] 新的最优权重（mean loss = 1.012681）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 11] step 000700 | loss = 1.011137
+[Epoch 11] mean loss = 1.011288
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch11.pth
+[Best] 新的最优权重（mean loss = 1.011288）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 12] step 000750 | loss = 1.010134
+[Epoch 12] step 000800 | loss = 1.010434
+[Epoch 12] mean loss = 1.010189
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch12.pth
+[Best] 新的最优权重（mean loss = 1.010189）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 13] step 000850 | loss = 1.010257
+[Epoch 13] mean loss = 1.009241
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch13.pth
+[Best] 新的最优权重（mean loss = 1.009241）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 14] step 000900 | loss = 1.008657
+[Epoch 14] step 000950 | loss = 1.008589
+[Epoch 14] mean loss = 1.008449
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch14.pth
+[Best] 新的最优权重（mean loss = 1.008449）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 15] step 001000 | loss = 1.008672
+[Epoch 15] mean loss = 1.007734
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch15.pth
+[Best] 新的最优权重（mean loss = 1.007734）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 16] step 001050 | loss = 1.007042
+[Epoch 16] mean loss = 1.007148
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch16.pth
+[Best] 新的最优权重（mean loss = 1.007148）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 17] step 001100 | loss = 1.007567
+[Epoch 17] step 001150 | loss = 1.007139
+[Epoch 17] mean loss = 1.006571
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch17.pth
+[Best] 新的最优权重（mean loss = 1.006571）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 18] step 001200 | loss = 1.006765
+[Epoch 18] mean loss = 1.006091
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch18.pth
+[Best] 新的最优权重（mean loss = 1.006091）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 19] step 001250 | loss = 1.005585
+[Epoch 19] mean loss = 1.005719
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch19.pth
+[Best] 新的最优权重（mean loss = 1.005719）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 20] step 001300 | loss = 1.005278
+[Epoch 20] step 001350 | loss = 1.005320
+[Epoch 20] mean loss = 1.005232
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch20.pth
+[Best] 新的最优权重（mean loss = 1.005232）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 21] step 001400 | loss = 1.004701
+[Epoch 21] mean loss = 1.004969
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch21.pth
+[Best] 新的最优权重（mean loss = 1.004969）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 22] step 001450 | loss = 1.004212
+[Epoch 22] mean loss = 1.004610
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch22.pth
+[Best] 新的最优权重（mean loss = 1.004610）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 23] step 001500 | loss = 1.004779
+[Epoch 23] step 001550 | loss = 1.004020
+[Epoch 23] mean loss = 1.004343
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch23.pth
+[Best] 新的最优权重（mean loss = 1.004343）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 24] step 001600 | loss = 1.003947
+[Epoch 24] mean loss = 1.004070
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch24.pth
+[Best] 新的最优权重（mean loss = 1.004070）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 25] step 001650 | loss = 1.003671
+[Epoch 25] mean loss = 1.003833
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch25.pth
+[Best] 新的最优权重（mean loss = 1.003833）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 26] step 001700 | loss = 1.003597
+[Epoch 26] step 001750 | loss = 1.003539
+[Epoch 26] mean loss = 1.003591
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch26.pth
+[Best] 新的最优权重（mean loss = 1.003591）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 27] step 001800 | loss = 1.003154
+[Epoch 27] mean loss = 1.003380
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch27.pth
+[Best] 新的最优权重（mean loss = 1.003380）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 28] step 001850 | loss = 1.003160
+[Epoch 28] step 001900 | loss = 1.003194
+[Epoch 28] mean loss = 1.003244
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch28.pth
+[Best] 新的最优权重（mean loss = 1.003244）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 29] step 001950 | loss = 1.003204
+[Epoch 29] mean loss = 1.003042
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch29.pth
+[Best] 新的最优权重（mean loss = 1.003042）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 30] step 002000 | loss = 1.002698
+[Epoch 30] mean loss = 1.002883
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch30.pth
+[Best] 新的最优权重（mean loss = 1.002883）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 31] step 002050 | loss = 1.002793
+[Epoch 31] step 002100 | loss = 1.002623
+[Epoch 31] mean loss = 1.002724
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch31.pth
+[Best] 新的最优权重（mean loss = 1.002724）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 32] step 002150 | loss = 1.002468
+[Epoch 32] mean loss = 1.002586
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch32.pth
+[Best] 新的最优权重（mean loss = 1.002586）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 33] step 002200 | loss = 1.002928
+[Epoch 33] mean loss = 1.002501
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch33.pth
+[Best] 新的最优权重（mean loss = 1.002501）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 34] step 002250 | loss = 1.002446
+[Epoch 34] step 002300 | loss = 1.002493
+[Epoch 34] mean loss = 1.002363
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch34.pth
+[Best] 新的最优权重（mean loss = 1.002363）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 35] step 002350 | loss = 1.002400
+[Epoch 35] mean loss = 1.002233
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch35.pth
+[Best] 新的最优权重（mean loss = 1.002233）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 36] step 002400 | loss = 1.002141
+[Epoch 36] mean loss = 1.002135
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch36.pth
+[Best] 新的最优权重（mean loss = 1.002135）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 37] step 002450 | loss = 1.002303
+[Epoch 37] step 002500 | loss = 1.002074
+[Epoch 37] mean loss = 1.002055
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch37.pth
+[Best] 新的最优权重（mean loss = 1.002055）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 38] step 002550 | loss = 1.002045
+[Epoch 38] mean loss = 1.001977
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch38.pth
+[Best] 新的最优权重（mean loss = 1.001977）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 39] step 002600 | loss = 1.001840
+[Epoch 39] step 002650 | loss = 1.001919
+[Epoch 39] mean loss = 1.001877
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch39.pth
+[Best] 新的最优权重（mean loss = 1.001877）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 40] step 002700 | loss = 1.001986
+[Epoch 40] mean loss = 1.001798
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch40.pth
+[Best] 新的最优权重（mean loss = 1.001798）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 41] step 002750 | loss = 1.001702
+[Epoch 41] mean loss = 1.001721
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch41.pth
+[Best] 新的最优权重（mean loss = 1.001721）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 42] step 002800 | loss = 1.001734
+[Epoch 42] step 002850 | loss = 1.001912
+[Epoch 42] mean loss = 1.001639
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch42.pth
+[Best] 新的最优权重（mean loss = 1.001639）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 43] step 002900 | loss = 1.001531
+[Epoch 43] mean loss = 1.001581
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch43.pth
+[Best] 新的最优权重（mean loss = 1.001581）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 44] step 002950 | loss = 1.001586
+[Epoch 44] mean loss = 1.001536
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch44.pth
+[Best] 新的最优权重（mean loss = 1.001536）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 45] step 003000 | loss = 1.001498
+[Epoch 45] step 003050 | loss = 1.001558
+[Epoch 45] mean loss = 1.001477
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch45.pth
+[Best] 新的最优权重（mean loss = 1.001477）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 46] step 003100 | loss = 1.001505
+[Epoch 46] mean loss = 1.001410
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch46.pth
+[Best] 新的最优权重（mean loss = 1.001410）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 47] step 003150 | loss = 1.001318
+[Epoch 47] mean loss = 1.001378
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch47.pth
+[Best] 新的最优权重（mean loss = 1.001378）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 48] step 003200 | loss = 1.001241
+[Epoch 48] step 003250 | loss = 1.001334
+[Epoch 48] mean loss = 1.001304
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch48.pth
+[Best] 新的最优权重（mean loss = 1.001304）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 49] step 003300 | loss = 1.001199
+[Epoch 49] mean loss = 1.001263
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch49.pth
+[Best] 新的最优权重（mean loss = 1.001263）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Epoch 50] step 003350 | loss = 1.001179
+[Epoch 50] mean loss = 1.001207
+[Info] 已保存：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_epoch50.pth
+[Best] 新的最优权重（mean loss = 1.001207）：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth
+[Done] 训练结束。
+[Summary] 本次最优权重：/home/chen/projects/master/checkpoints_hardnetpp_baseline_ps/hardnetpp_best.pth（mean loss = 1.001207）
